@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informatik Quiz</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js"></script>
+    
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- Start -->
+
+        <div class="start-screen screen-active">
+            <h1>Ultimate IT-Challenge</h1>
+            <h3>Teste dein Fachwissen und gewinne einen feuchten Händedruck deines Ausbilders!</h3>
+            <div class="player-input">
+                <label for="playerName">Spielername:</label>
+                <input type="text" id="playerName" placeholder="Gib deinen Namen ein..." maxlength="20">
+            </div>
+            <div style="text-align: center;">
+                <button class="btn" onclick="startQuiz()">Quiz starten</button>
+                <button class="btn" onclick="showLeaderboard()">Leaderboard anzeigen</button>
+            </div>
+        </div>
+
+        <!-- Quiz -->
+
+        <div class="quiz-screen">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="quiz-header">
+                <div class="quiz-info">
+                    <div class="info-item">
+                        <span class="info-label">Frage</span>
+                        <span class="info-value" id="questionNumber">1/10</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Punkte</span>
+                        <span class="info-value" id="currentScore">0</span>
+                    </div>
+                </div>
+                <div class="difficulty" id="difficultyBadge">Leicht</div>
+            </div>
+            <div class="question">
+                <h2 id="questionText">Frage wird geladen...</h2>
+            </div>
+            <div class="answers" id="answersContainer">
+                <!-- Antwortbuttons -->
+            </div>
+        </div>
+
+        <!-- Ergebnis -->
+
+        <div class="result-screen">
+            <div class="result-content">
+                <h1>Quiz beendet!</h1>
+                <div class="score-display" id="finalScore">0</div>
+                <div class="result-stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="correctAnswers">0</div>
+                        <div class="stat-label">Richtige Antworten</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="wrongAnswers">0</div>
+                        <div class="stat-label">Falsche Antworten</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="accuracyRate">0%</div>
+                        <div class="stat-label">Genauigkeit</div>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn" onclick="restartQuiz()">Nochmal spielen</button>
+                    <button class="btn" onclick="showLeaderboard()">Leaderboard</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leaderboard -->
+
+        <div class="leaderboard-screen">
+            <h1>Leaderboard</h1>
+            <div class="leaderboard">
+                <ul class="leaderboard-list" id="leaderboardList">
+                    <!-- Leaderboard Namen -->
+                </ul>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn" onclick="showStartScreen()">Zurück zum Start</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
